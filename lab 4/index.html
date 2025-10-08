@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Journey Map</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 26px;
+      color: #2c3e50;
+    }
+    .journey-map {
+      display: grid;
+      grid-template-columns: 180px repeat(5, 1fr);
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .header {
+      background: #2c3e50;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+    .label {
+      background: #ecf0f1;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px;
+      border-right: 2px solid #ccc;
+      font-size: 14px;
+    }
+    .cell {
+      background: white;
+      padding: 12px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+    }
+    .gains { background: #eaf9e9; }
+    .pains { background: #fdeaea; }
+    .opps { background: #eaf2fd; }
+    .curve {
+      grid-column: 2 / span 5;
+      background: #fff;
+      border-top: 2px solid #ccc;
+      border-bottom: 2px solid #ccc;
+      text-align: center;
+      padding: 20px 0;
+    }
+    svg {
+      width: 100%;
+      height: 200px;
+    }
+    .emoji { font-size: 22px; text-anchor: middle; }
+    .labels { font-size: 12px; fill: #333; }
+  </style>
+</head>
+<body>
+  <h1>Patient Journey Map</h1>
+  <div class="journey-map">
+    <!-- Top headers -->
+    <div class="header"></div>
+    <div class="header">Start</div>
+    <div class="header">Organize</div>
+    <div class="header">Daily Doses</div>
+    <div class="header">Miss/Double</div>
+    <div class="header">Long-Term</div>
+
+    <!-- Steps -->
+    <div class="label">Steps</div>
+    <div class="cell">Starting medication routine</div>
+    <div class="cell">Organizing medications</div>
+    <div class="cell">Taking daily doses</div>
+    <div class="cell">Missing or doubling doses</div>
+    <div class="cell">Living long-term with medications</div>
+
+    <!-- Environment -->
+    <div class="label">Environment</div>
+    <div class="cell">Doctor’s office, home</div>
+    <div class="cell">Home</div>
+    <div class="cell">Home, work, travel</div>
+    <div class="cell">Home, hospital</div>
+    <div class="cell">Everyday life</div>
+
+    <!-- Touchpoints -->
+    <div class="label">Touchpoints</div>
+    <div class="cell">Doctor consultation, prescription</div>
+    <div class="cell">Pillboxes, alarms, family support</div>
+    <div class="cell">Phone alarms, routines</div>
+    <div class="cell">Self-checking, doctor/pharmacist</div>
+    <div class="cell">Daily routines, memory, tools</div>
+
+    <!-- Emotion Curve -->
+    <div class="label">Emotion Curve</div>
+    <div class="curve" colspan="5">
+      <svg viewBox="0 0 600 200">
+        <!-- Curve -->
+        <polyline points="0,100 120,70 240,90 360,150 480,130 600,90"
+                  stroke="#3498db" stroke-width="3" fill="none"/>
+        <!-- Points -->
+        <circle cx="0" cy="100" r="6" fill="#27ae60"/>
+        <circle cx="120" cy="70" r="6" fill="#27ae60"/>
+        <circle cx="240" cy="90" r="6" fill="#f39c12"/>
+        <circle cx="360" cy="150" r="6" fill="#e74c3c"/>
+        <circle cx="480" cy="130" r="6" fill="#f39c12"/>
+        <circle cx="600" cy="90" r="6" fill="#27ae60"/>
+        <!-- Emojis -->
+        <text x="0" y="65" class="emoji">🙂</text>
+        <text x="120" y="40" class="emoji">😊</text>
+        <text x="240" y="65" class="emoji">😐</text>
+        <text x="360" y="125" class="emoji">😟</text>
+        <text x="480" y="105" class="emoji">😕</text>
+        <text x="600" y="65" class="emoji">🙂</text>
+        <!-- Labels -->
+        <text x="0" y="120" class="labels">Start</text>
+        <text x="120" y="90" class="labels">Organize</text>
+        <text x="240" y="110" class="labels">Daily</text>
+        <text x="360" y="170" class="labels">Miss</text>
+        <text x="480" y="150" class="labels">Long-Term</text>
+        <text x="600" y="110" class="labels">Future</text>
+      </svg>
+    </div>
+
+    <!-- Gains -->
+    <div class="label">Gains</div>
+    <div class="cell gains">Clear instructions, initial confidence</div>
+    <div class="cell gains">Sense of control with systems in place</div>
+    <div class="cell gains">Relief when pills are taken correctly</div>
+    <div class="cell gains">Avoiding overdoses by being cautious</div>
+    <div class="cell gains">Acceptance of routine, stability when managed</div>
+
+    <!-- Pains -->
+    <div class="label">Pain Points</div>
+    <div class="cell pains">Underestimating difficulty of adherence</div>
+    <div class="cell pains">Forgetting despite alarms and pillboxes</div>
+    <div class="cell pains">Disruption during travel, routine breaks</div>
+    <div class="cell pains">Anxiety, confusion, hospital visits</div>
+    <div class="cell pains">Stress, frustration, dependency</div>
+
+    <!-- Opportunities -->
+    <div class="label">Opportunities</div>
+    <div class="cell opps">Better onboarding and guidance</div>
+    <div class="cell opps">Reliable tools to confirm doses</div>
+    <div class="cell opps">Portable and flexible support</div>
+    <div class="cell opps">Clear guidance for missed doses</div>
+    <div class="cell opps">Reduce mental burden, build confidence</div>
+  </div>
+</body>
+</html>
